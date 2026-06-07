@@ -1,0 +1,6 @@
+{
+  "name": "Goshen Gestion",
+  "description": "Plateforme SaaS mobile professionnelle pour la supervision et la collecte des cotisations mensuelles de partenaires (Notations types Sheets, Rappels WhatsApp et IA)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
