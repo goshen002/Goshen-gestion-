@@ -146,7 +146,7 @@ fun ReportsScreen(viewModel: MainViewModel) {
                                     }
 
                                     Column(horizontalAlignment = Alignment.End) {
-                                        Text("$solde $ de solde dû", fontWeight = FontWeight.Bold, color = Color.Red, fontSize = 13.sp)
+                                        Text(viewModel.formatWithCurrency(solde) + " de solde dû", fontWeight = FontWeight.Bold, color = Color.Red, fontSize = 13.sp)
                                         Text("Échéance: ${pPay.dueDate}", fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
                                     }
                                 }
@@ -184,19 +184,19 @@ fun ReportsScreen(viewModel: MainViewModel) {
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text("Volume collecté cumulé : ${totalSum.toInt()} $", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary)
+                        Text("Volume collecté cumulé : " + viewModel.formatWithCurrency(totalSum.toDouble()), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary)
                         Spacer(modifier = Modifier.height(16.dp))
 
                         // Render Agent 1 bar
-                        AgentProgressBar(name = "Gloire Kabasele (Agent)", amt = gloireSum, ratio = if(totalSum > 0) gloireSum / totalSum else 0f)
+                        AgentProgressBar(name = "Gloire Kabasele (Agent)", amtText = viewModel.formatWithCurrency(gloireSum.toDouble()), ratio = if(totalSum > 0) gloireSum / totalSum else 0f)
                         Spacer(modifier = Modifier.height(10.dp))
 
                         // Render Agent 2 bar
-                        AgentProgressBar(name = "Sarah Kimba (Secrétariat)", amt = sarahSum, ratio = if(totalSum > 0) sarahSum / totalSum else 0f)
+                        AgentProgressBar(name = "Sarah Kimba (Secrétariat)", amtText = viewModel.formatWithCurrency(sarahSum.toDouble()), ratio = if(totalSum > 0) sarahSum / totalSum else 0f)
                         Spacer(modifier = Modifier.height(10.dp))
 
                         // Render Agent 3 bar
-                        AgentProgressBar(name = "Contrôle Administratif", amt = superSum, ratio = if(totalSum > 0) superSum / totalSum else 0f)
+                        AgentProgressBar(name = "Contrôle Administratif", amtText = viewModel.formatWithCurrency(superSum.toDouble()), ratio = if(totalSum > 0) superSum / totalSum else 0f)
                     }
                 }
             }
@@ -205,14 +205,14 @@ fun ReportsScreen(viewModel: MainViewModel) {
 }
 
 @Composable
-fun AgentProgressBar(name: String, amt: Float, ratio: Float) {
+fun AgentProgressBar(name: String, amtText: String, ratio: Float) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(name, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-            Text("${amt.toInt()} $ (${(ratio * 100).toInt()}%)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("$amtText (${(ratio * 100).toInt()}%)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(modifier = Modifier.height(4.dp))
         LinearProgressIndicator(
